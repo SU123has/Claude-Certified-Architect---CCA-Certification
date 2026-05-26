@@ -1,0 +1,51 @@
+[tool.pytest.ini_options]
+testpaths = ["01-meta", "02-foundations", "03-prompt-engineering", "04-tools-and-mcp", "05-agentic-architecture", "06-claude-code", "07-context-and-reliability", "08-evaluation-observability-security", "09-capstones", "10-mock-exams"]
+addopts = "-q --strict-markers --import-mode=importlib"
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pyright]
+# Pylance/Pyright doesn't execute conftest.py, so it can't see the sys.path
+# tweaks that make `lib.*` and each capstone's `src/` importable. Declare them
+# here so the IDE resolves imports correctly. Tests still rely on conftest.py
+# at runtime; this block is purely for static analysis.
+#
+# `extraPaths` applies globally (so `lib.*` resolves everywhere).
+# `executionEnvironments` scopes each capstone's `src/` to only files inside
+# that capstone.
+extraPaths = ["01-meta"]
+
+[[tool.pyright.executionEnvironments]]
+root = "09-capstones/c1-structured-extraction"
+extraPaths = ["01-meta", "09-capstones/c1-structured-extraction/src"]
+
+[[tool.pyright.executionEnvironments]]
+root = "09-capstones/c2-support-agent"
+extraPaths = ["01-meta", "09-capstones/c2-support-agent/src"]
+
+[[tool.pyright.executionEnvironments]]
+root = "09-capstones/c3-codegen-workflow"
+extraPaths = ["01-meta", "09-capstones/c3-codegen-workflow/src"]
+
+[[tool.pyright.executionEnvironments]]
+root = "09-capstones/c4-cicd-review"
+extraPaths = ["01-meta", "09-capstones/c4-cicd-review/src"]
+
+[[tool.pyright.executionEnvironments]]
+root = "09-capstones/c5-research-system"
+extraPaths = ["01-meta", "09-capstones/c5-research-system/src"]
+
+[[tool.pyright.executionEnvironments]]
+root = "09-capstones/c6-dev-productivity"
+extraPaths = ["01-meta", "09-capstones/c6-dev-productivity/src"]
+
+[[tool.pyright.executionEnvironments]]
+root = "10-mock-exams"
+extraPaths = ["01-meta", "10-mock-exams/src"]
+
